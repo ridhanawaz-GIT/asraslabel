@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asra's Label</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&family=Pacifico&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+/* General */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #111;
+}
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+}
+
+/* Sticky Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 05px 30px;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+}
+.logo { height: 75px; }
+.nav-links { display: flex; gap: 25px; transition: transform 0.3s ease; }
+.nav-links a { text-decoration: none; color: black; }
+.hamburger { display: none; font-size: 28px; cursor: pointer; }
+
+/* Sidebar (mobile) */
+@media (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        right: -250px;
+        top: 0;
+        height: 100vh;
+        width: 250px;
+        background: rgb(214, 172, 213);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+        box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+        gap: 30px;
+        transition: right 0.3s ease;
+    }
+    .nav-links.show { right: 0; }
+    .hamburger { display: block; }
+}
+
+/* Hero */
+.hero {
+    height: 90vh;
+    background: url('photo/back.jpg') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: "";
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: linear-gradient(to bottom right, rgba(200,162,200,0.6), rgba(0,0,0,0.4));
+    z-index:1;
+}
+.hero-text {
+    position: relative;
+    z-index:2;
+    max-width:90%;
+    text-align:center;
+    padding:20px;
+}
+.hero h1 {
+    font-size:48px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    margin-bottom:20px;
+    opacity:0;
+    transform: translateY(30px);
+    animation: heroFadeUp 1.2s forwards 0.3s;
+}
+.hero p, .hero a {
+    opacity:0;
+    transform: translateY(30px);
+    animation: heroFadeUp 1.2s forwards 0.6s;
+}
+@keyframes heroFadeUp {
+    0% { opacity:0; transform: translateY(30px);}
+    100% { opacity:1; transform: translateY(0);}
+}
+
+/* Section */
+.section { padding: 80px 60px; text-align:center; }
+
+/* Slider */
+.slider-container { position: relative; }
+.slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 20px;
+    padding: 20px 0;
+    transition: all 0.3s ease-in-out;
+}
+.slider::-webkit-scrollbar { display: none; }
+.card {
+    min-width: 250px;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: 0.5s;
+}
+.card:hover img { transform: scale(1.1); }
+.card:hover { transform: scale(1.03); box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: transform 0.3s, box-shadow 0.3s; }
+
+/* Slider Arrows */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 24px;
+    border-radius: 50%;
+}
+.slider-btn.left { left: 10px; }
+.slider-btn.right { right: 10px; }
+.slider-btn:hover { background: rgba(0,0,0,0.7); }
+@media (max-width:768px){ .slider-btn{ display:none; } }
+
+@media (max-width:768px){
+    .slider-btn {
+        display: block;   /* make visible */
+        padding: 8px;
+        font-size: 16px;
+    }
+}
+
+/* Button */
+.btn { display:inline-block; margin-top:10px; padding:10px 20px; border:1px solid black; text-decoration:none; color:black; transition:0.3s; }
+.btn:hover { background:black; color:white; }
+
+/* Timeline container with background */
+.timeline-box {
+    background: linear-gradient(135deg, #f3d9f3, #ffffff);
+    padding: 40px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+}
+
+/* Vertical line */
+.timeline-box::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    width: 3px;
+    height: 90%;
+    background: #C8A2C8;
+    transform: translateX(-50%);
+}
+
+/* Step */
+.timeline-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 40px 0;
+}
+
+/* Alternate sides */
+.timeline-step:nth-child(odd) {
+    flex-direction: row-reverse;
+}
+
+/* Text box */
+.timeline-step p {
+    width: 40%;
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.timeline-step p:hover {
+    transform: scale(1.05);
+    background: #fff0ff;
+}
+
+/* Circle icon */
+.circle {
+    width: 60px;
+    height: 60px;
+    background: #C8A2C8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: glow 2s infinite;
+}
+
+/* Glow animation */
+@keyframes glow {
+    0% { box-shadow: 0 0 5px #C8A2C8; }
+    50% { box-shadow: 0 0 20px #C8A2C8; }
+    100% { box-shadow: 0 0 5px #C8A2C8; }
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .timeline-box::before {
+        left: 20px;
+    }
+
+      /* Timeline text */
+    .timeline-step p {
+        width: 70% !important;
+        font-size: 16px;
+        padding: 12px;
+    }
+    
+    .timeline-step {
+        flex-direction: column !important;
+        align-items: flex-start;
+    }
+
+    .timeline-step p {
+        width: 80%;
+        margin-left: 50px;
+    }
+
+    .circle {
+        position: absolute;
+        left: 0;
+    }
+}
+.measurements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.measurements input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 10px;
+    transition: 0.3s;
+}
+/* Section Background */
+.measure-section {
+    background: linear-gradient(135deg, #f3d9f3, #ffffff);
+    padding: 20px 10px;
+    border-radius: 10px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Title */
+.measure-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #6a1b9a;
+    animation: fadeDown 1s ease;
+}
+
+/* Grid */
+.measurements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 35px;
+}
+
+/* Input Box */
+.input-box {
+    position: relative;
+}
+
+/* Inputs */
+.input-box input,
+.input-box select {
+    width: 85%;
+    padding: 12px;
+    border: 1px solid #74647b;
+    border-radius: 10px;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+/* Floating Label */
+.input-box label {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    background: white;
+    padding: 0 5px;
+    color: #999;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+/* Focus Animation */
+.input-box input:focus + label,
+.input-box input:valid + label,
+.input-box select:focus + label,
+.input-box select:valid + label {
+    top: -8px;
+    font-size: 12px;
+    color: #C8A2C8;
+}
+
+/* Glow on focus */
+.input-box input:focus,
+.input-box select:focus {
+    border-color: #C8A2C8;
+    box-shadow: 0 0 10px rgba(200,162,200,0.5);
+}
+
+/* Button */
+.send-btn {
+    margin-top: 30px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #C8A2C8, #a86aa8);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button hover */
+.send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Entry animation */
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Focus effect */
+.measurements input:focus {
+    border-color: #C8A2C8;
+    box-shadow: 0 0 8px rgba(200,162,200,0.5);
+    outline: none;
+}
+.order-hidden {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.order-hidden.show {
+    max-height: 3000px; /* increase this */
+    opacity: 1;
+}
+/* About */
+.about { max-width:700px; margin:auto; line-height:1.8; }
+
+/* About Cards Hover */
+#about div[style*="box-shadow"] {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#about div[style*="box-shadow"]:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Floating Buttons */
+.whatsapp, .instagram {
+    position: fixed;
+    right: 20px;
+    border-radius: 50%;
+    padding: 15px;
+    font-size: 20px;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    z-index: 1000;
+}
+.whatsapp { bottom: 20px; background: #25D366; }
+.instagram { bottom: 80px; background: #E1306C; }
+.whatsapp:hover, .instagram:hover { transform: translateY(-5px) scale(1.1); transition: transform 0.3s ease; }
+
+/* Fade Animation */
+.fade-in { opacity:0; transform:translateY(40px); transition: all 1s ease; }
+.fade-in.show { opacity:1; transform:translateY(0); }
+.fade-in:nth-child(1){ transition-delay:0.2s; }
+.fade-in:nth-child(2){ transition-delay:0.4s; }
+.fade-in:nth-child(3){ transition-delay:0.6s; }
+.fade-in:nth-child(4){ transition-delay:0.8s; }
+
+/* Signature Footer Animation */
+footer p[style*="– Asra"] {
+    animation: signatureBounce 1.5s forwards;
+}
+@keyframes signatureBounce {
+    0% { opacity: 0; transform: translateY(20px) rotate(-2deg);}
+    50% { opacity: 1; transform: translateY(-5px) rotate(2deg);}
+    100% { transform: translateY(0) rotate(0);}
+}
+
+/* Smooth Scroll */
+html { scroll-behavior:smooth; }
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="fade-in">
+    <img src="photo/logo.png" class="logo">
+    <span style="font-family: 'Pacifico', cursive; font-size:18px; color:#2d092d; font-weight:150;">Asra's Label</span>
+    <div class="nav-links" id="navLinks">
+        <a href="#">Home</a>
+        <a href="collection.html">Collection</a>
+        <a href="#how">How to Order</a>
+        <a href="#about">About</a>
+        <a href="#location">Location</a>
+    </div>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero fade-in">
+    <div class="hero-text">
+        <h1>ASRA'S LABEL</h1>
+        <p>BESPOKE DESIGNER WEAR | Clothing for Women, Girls & Boys</p>
+        <a href="collection.html" style="display:inline-block; margin-top:25px; padding:12px 30px; border-radius:50px; background:#C8A2C8; color:white; text-decoration:none; font-weight:600; transition:0.3s;">Explore Collection</a>
+    </div>
+</section>
+
+<!-- Collection Slider -->
+<section class="section fade-in" id="collection">
+    <h2 style="color:#440344;">Collections</h2>
+    <div class="slider-container">
+        <button class="slider-btn left" onclick="scrollSlider(-1)">◀</button>
+        <div class="slider" id="productSlider">
+            <!-- Cards -->
+        
+            <div class="card fade-in"><img src="photo/photo1.jpg.jpg"><a href="https://wa.me/919385414435" class="btn">Order</a></div>
+            <div class="card fade-in"><img src="kids (1)/image0.png"><a href="https://wa.me/919385414435" class="btn">Order</a></div>
+            <div class="card fade-in"><img src="girls/image0.jpeg"><a href="https://wa.me/919385414435" class="btn">Order</a></div>
+            <div class="card fade-in"><img src="women/image0.jpeg"><a href="https://wa.me/919385414435" class="btn">Order</a></div>
+            <div class="card fade-in"><img src="boys/image1.jpeg"><a href="https://wa.me/919385414435" class="btn">Order</a></div>  
+            <div class="card fade-in"><img src="momdaughter/image4.jpeg"><a href="https://wa.me/919385414435" class="btn">Order</a></div>
+        </div>
+        <button class="slider-btn right" onclick="scrollSlider(1)">▶</button>
+    </div>
+    <a href="collection.html" style="display:inline-block; margin-top:15px; padding:10px 25px; border-radius:30px; background:#C8A2C8; color:white; text-decoration:none; font-weight:500; transition:0.3s;">View All</a>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="section fade-in" id="how">
+
+    <!-- HEADER -->
+   <div onclick="toggleOrder()" style="
+    background:#650665;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    font-size:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    width:90%;
+    max-width:600px;
+    margin:auto;
+    cursor:pointer;
+">
+    <span>How to Order</span>
+
+    <!-- Arrow -->
+    <span id="arrow" style="transition:0.3s;">⌄</span>
+</div>
+    <!-- CONTENT -->
+    <div id="orderContent" class="order-hidden">
+
+        <div style="margin-top:40px;">
+
+            <!-- Timeline -->
+            <div class="timeline">
+
+                <div class="timeline-step">
+                    <div class="circle">📸</div>
+                    <p>Take screenshot of the dress you wanna customise</p>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="circle">📌</div>
+                    <p>Download any design from Pinterest</p>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="circle">💬</div>
+                    <p>Send via WhatsApp</p>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="circle">🚚</div>
+                    <p>Once the payment is received, Dress will be Delivered in 3 weeks</p>
+                </div>
+
+            </div>
+
+            <!-- Upload -->
+            <div style="margin-top:40px; text-align:center;">
+                <h3>Customize Your Design</h3>
+
+</div>
+                <button onclick="sendWhatsApp()" style="
+                    margin-top:20px;
+                    padding:12px 25px;
+                    background:#25D366;
+                    color:rgb(238, 233, 239);
+                    border:none;
+                    border-radius:30px;
+                    cursor:pointer;
+                ">
+                    Send via WhatsApp
+                </button>
+
+
+  <!-- MEASUREMENT FORM -->
+<div class="measure-section">
+
+    <h3 class="measure-title">✨ Enter Your Measurements ✨</h3>
+
+    <div class="measurements">
+
+        <div class="input-box">
+            <input type="number" id="bust" required>
+            <label>Bust</label>
+        </div>
+
+        <div class="input-box">
+            <input type="number" id="waist" required>
+            <label>Waist</label>
+        </div>
+
+        <div class="input-box">
+            <input type="number" id="hip" required>
+            <label>Hip</label>
+        </div>
+
+        <div class="input-box">
+            <input type="number" id="shoulder" required>
+            <label>Shoulder</label>
+        </div>
+
+        <div class="input-box">
+            <input type="number" id="length" required>
+            <label>Dress Length</label>
+        </div>
+
+    </div>
+
+    <button class="send-btn" onclick="sendWhatsApp()">
+        💬 Send via WhatsApp
+    </button>
+
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- About -->
+<section class="section fade-in" id="about" style="background: linear-gradient(135deg, #f9e0ff, #ffffff); border-radius: 15px; padding: 80px 40px; margin: 40px 20px;">
+    <h2 style="font-size: 36px; margin-bottom: 20px; color:#400740;">About Us</h2>
+    <p style="font-size: 20px; font-weight: 500; margin-bottom: 15px;">BESPOKE DESIGNER WEAR</p>
+    <p style="font-style: italic; font-size: 20px; color:#6a1b9a; margin-bottom: 14px;">Let's Dress as unique as You.</p>
+    <p style="font-size: 18px; margin-bottom: 30px;">Everyone deserves fashion that fits their style and personality.</p>
+
+    <!-- Icon Cards -->
+    <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 40px;">
+        <div style="text-align: center; background: #930895; padding: 10px; border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); transition: transform 0.3s;">
+            <img src="photo/asra9.jpg" alt="Women" style="width:60px; margin-bottom:10px;">
+            <p style="font-weight: 500;">Women</p>
+        </div>
+        <div style="text-align: center; background: #930895; padding: 10px; border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); transition: transform 0.3s;">
+            <img src="photo/photo1.jpg.jpg" alt="Girls" style="width:60px; margin-bottom:10px;">
+            <p style="font-weight: 500;">Girls</p>
+        </div>
+        <div style="text-align: center; background: #930895; padding: 10px; border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); transition: transform 0.3s;">
+            <img src="photo/photo5.jpg.jpg" alt="Boys" style="width:60px; margin-bottom:10px;">
+            <p style="font-weight: 500;">Boys</p>
+        </div>
+    </div>
+
+    <p style="font-size: 18px; margin-bottom: 10px;"><strong>Made to measure:</strong> Every outfit is tailored to your exact size and preference.</p>
+    <p style="font-size: 18px; margin-bottom: 10px;"><strong>Bookings Open:</strong> Contact us today to customize your bespoke outfit.</p>
+</section>
+<!-- Location -->
+<section class="section fade-in" id="location">
+    <h2 style="color:#300530; font-size:32px;">Our Location</h2>
+<div style="position:relative; max-width:800px; margin:auto; border-radius:15px; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3911.728186784985!2d78.78566771526063!3d9.230342792734845!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b019b0028a4d1a5%3A0x92abf13224fe1056!2sAsra's%20Label%2C%20Keelakarai%2C%20Tamil%20Nadu%20623517!5e0!3m2!1sen!2sin!4v1700820537831!5m2!1sen!2sin"
+        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);">
+        <div style="width:20px; height:20px; background:#C8A2C8; border-radius:50%; animation:pulse 1.5s infinite;"></div>
+    </div>
+</div>
+
+<style>
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.7; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.4; }
+    100% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.7; }
+}
+</style>
+</section>
+
+<!-- Footer -->
+<footer style="background:#dbbddb; color:rgb(32, 2, 32); text-align:center; padding:40px 20px; position:relative;">
+      <img src="photo/logo.png" align="center" style="height:85px; vertical-align:middle; margin-right:10px;">
+      <p style="
+    margin: 20px 0; 
+    font-size: 15px; 
+    line-height: 1.8; 
+    color: #1d061c; ;
+    text-align: justify;
+">
+     <p>Asra's is a bespoke clothing label. Everyone deserves fashion. 
+     So Be as unique as you. We are here for you to dress up like a celebrity. 
+     We are expertise in ethnic, party wear and casual wear for kids & women.
+    We take orders for made to measure clothes & Aari work blouses. 
+    High Quality and Perfect fit is what we claim.    
+</p>
+    <!-- Signature -->
+    <p style="
+        font-family: 'Great Vibes', cursive; 
+         color: rgb(101, 94, 82);
+        font-size: 28px; 
+        margin: 0 0 15px 0;
+        opacity:0;
+        animation: fadeInUp 1.5s forwards;
+        animation-delay: 0.5s;
+    ">
+        – Asra
+    </p>
+
+    <!-- Contact Links -->
+    <div style="display:flex; justify-content:center; gap:25px; margin: 20px 0; flex-wrap:wrap;">
+        <a href="https://wa.me/919385414435" target="_blank" style="
+            background:#25D366; padding:12px 25px; border-radius:50px; color:white; text-decoration:none; font-weight:500; transition:0.3s;
+        ">WhatsApp</a>
+        <a href="https://www.instagram.com/asras.label" target="_blank" style="
+            background:rgb(195, 14, 122); color:#eae3ea; padding:12px 25px; border-radius:50px; text-decoration:none; font-weight:500; transition:0.3s;
+        ">Instagram</a>
+    </div>
+
+    <!-- Copyright -->
+    <b><p style="margin-top:10px; font-size:14px; color: #440344;">© 2020 Asra’s Label</p></b>
+</footer>
+
+<style>
+@keyframes fadeInUp {
+    0% { opacity:0; transform: translateY(20px); }
+    100% { opacity:1; transform: translateY(0); }
+}
+
+footer a:hover {
+    transform: scale(1.05);
+}
+</style>
+
+<!-- Google Font for Signature -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- Floating Buttons -->
+<a href="https://wa.me/919385414435" class="whatsapp" target="_blank">💬</a>
+<a href="https://www.instagram.com/asras.label" class="instagram" target="_blank">📸</a>
+
+<!-- Scripts -->
+<script>
+// Sidebar toggle
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('show'));
+const links = navLinks.querySelectorAll('a');
+links.forEach(link => link.addEventListener('click', () => navLinks.classList.remove('show')));
+
+// Fade-in on scroll
+const elements = document.querySelectorAll('.fade-in');
+function showOnScroll() {
+    elements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) el.classList.add('show');
+    });
+}
+window.addEventListener('scroll', showOnScroll);
+window.addEventListener('load', showOnScroll);
+
+// Slider arrows
+function scrollSlider(direction) {
+    const slider = document.getElementById('productSlider');
+    slider.scrollBy({ left: direction * 300, behavior: 'smooth' });
+}
+function toggleOrder() {
+    const content = document.getElementById("orderContent");
+    const arrow = document.getElementById("arrow");
+
+    content.classList.toggle("show");
+
+    // Rotate arrow
+    if (content.classList.contains("show")) {
+        arrow.style.transform = "rotate(180deg)";
+    } else {
+        arrow.style.transform = "rotate(0deg)";
+    }
+}
+function sendWhatsApp() {
+    const number = "919385414435";
+
+    let message = "Hi Asra's Label! I want to customize a dress.";
+
+    // SIZE
+    const size = document.getElementById("size")?.value;
+    if (size) {
+        message += "%0ASize: " + size;
+    }
+
+    // MEASUREMENTS
+    const bust = document.getElementById("bust")?.value;
+    const waist = document.getElementById("waist")?.value;
+    const hip = document.getElementById("hip")?.value;
+    const shoulder = document.getElementById("shoulder")?.value;
+    const length = document.getElementById("length")?.value;
+
+    if (bust || waist || hip || shoulder || length) {
+        message += "%0AMeasurements:";
+        if (bust) message += "%0A• Bust: " + bust;
+        if (waist) message += "%0A• Waist: " + waist;
+        if (hip) message += "%0A• Hip: " + hip;
+        if (shoulder) message += "%0A• Shoulder: " + shoulder;
+        if (length) message += "%0A• Length: " + length;
+    }
+
+    // IMAGE NOTE
+    const fileInput = document.getElementById("file");
+    if (fileInput && fileInput.files.length > 0) {
+        message += "%0AImage selected. I will send it in chat.";
+    }
+
+    const url = "https://wa.me/" + number + "?text=" + message;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>

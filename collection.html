@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asra's Label - Collection</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg,#fdf6fd,#f3e5f5);
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 20px;
+    background:white;
+    position:sticky;
+    top:0;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+nav span{
+    font-family:'Pacifico', cursive;
+    color:#C8A2C8;
+}
+nav a{
+    text-decoration:none;
+    color:#333;
+}
+/* Sticky Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 05px 30px;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+}
+.logo { height: 75px; }
+
+/* TITLE */
+.title{
+    text-align:center;
+    font-size:30px;
+    color:#5e2a5e;
+    margin-top:20px;
+}
+.title::after{
+    content:"";
+    width:80px;
+    height:3px;
+    background:#C8A2C8;
+    display:block;
+    margin:10px auto;
+}
+
+/* CATEGORY */
+.category-filter{
+    text-align:center;
+    margin:20px;
+}
+.category-filter button{
+    padding:10px 18px;
+    margin:5px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+}
+.category-filter button:hover,
+.category-filter button.active{
+    background:linear-gradient(45deg,#C8A2C8,#a86aa8);
+    color:white;
+}
+
+/* GRID */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+    display:flex;
+    flex-direction:column;
+}
+.card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* BUTTON */
+.order-btn{
+    margin:10px;
+    padding:10px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#C8A2C8,#a86aa8);
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+}
+.order-btn:hover{
+    transform:scale(1.05);
+}
+
+/* PREVIEW */
+.preview{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:rgba(0,0,0,0.9);
+}
+.preview img{
+    max-width:90%;
+    max-height:70%;
+}
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:30px;
+    color:white;
+    cursor:pointer;
+}
+.nav-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:30px;
+    color:white;
+    cursor:pointer;
+}
+.prev{ left:20px; }
+.next{ right:20px; }
+
+/* FLOAT BUTTONS */
+.whatsapp,.instagram{
+    position:fixed;
+    right:20px;
+    border-radius:50%;
+    padding:15px;
+    color:white;
+}
+.whatsapp{ bottom:20px; background:#25D366; }
+.instagram{ bottom:80px; background:#E1306C; }
+
+/* MOBILE */
+@media(max-width:768px){
+.gallery{
+    grid-template-columns:repeat(2,1fr);
+}
+.card img{
+    height:180px;
+}
+.order-btn{
+    font-size:12px;
+    padding:8px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+ <nav class="fade-in">
+  <img src="photo/logo.png" class="logo">
+    <span style="font-family: 'Pacifico', cursive; font-size:18px; color:#2d092d; font-weight:150;">Asra's Label</span>
+<a href="index.html"> Home</a>
+</nav>
+
+<h2 class="title">ASRA'S COLLECTION</h2>
+
+<!-- CATEGORY -->
+<div class="category-filter">
+<button onclick="filterCategory('all')">All</button>
+<button onclick="filterCategory('women')">Women</button>
+<button onclick="filterCategory('girls')">Girls</button>
+<button onclick="filterCategory('boys')">Boys</button>
+<button onclick="filterCategory('mom-daughter')">Mom&Daughter</button>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery" id="gallery">
+
+<!-- WOMEN -->
+<div class="card women"><img src="women/image0.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women/image2.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women/image3.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>    
+<div class="card women"><img src="women (1)/image0.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women (1)/image0_1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women (1)/image4.png"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women (1)/image5.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women (2)/image0.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>  
+<div class="card women"><img src="women (2)/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women (3)/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women (4)/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women (4)/image3.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card women"><img src="women (4)/image4.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+
+
+
+<!-- GIRLS -->
+ <div class="card girls"><img src="kids (1)/image9.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="girls/image0.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="girls/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image0.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image2.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image3.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image4.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image5.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image6.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image7.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image8.png"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids/image9.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids (1)/image0.png"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids (1)/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids (1)/image2.png"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids (1)/image3.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids (1)/image4.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div> 
+<div class="card girls"><img src="kids (1)/image5.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids (1)/image6.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids (1)/image7.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card girls"><img src="kids (1)/image8.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+
+
+
+<!-- BOYS -->
+<div class="card boys"><img src="boys/image0.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card boys"><img src="boys/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card boys"><img src="boys/image3.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card boys"><img src="boys/image4.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card boys"><img src="boys/image5.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>  
+<div class="card boys"><img src="boys/image6.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>  
+<div class="card boys"><img src="boys/image7.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card boys"><img src="boys/image8.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card boys"><img src="boys/image9.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card boys"><img src="boys/image10.png"><button class="order-btn" onclick="orderNow()">Order</button></div>
+
+<!-- MOM-DAUGHTER -->
+<div class="card mom-daughter"><img src="momdaughter/image0.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card mom-daughter"><img src="momdaughter/image1.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card mom-daughter"><img src="momdaughter/image2.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card mom-daughter"><img src="momdaughter/image3.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card mom-daughter"><img src="momdaughter/image4.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>
+<div class="card mom-daughter"><img src="momdaughter/image5.jpeg"><button class="order-btn" onclick="orderNow()">Order</button></div>  
+</div>
+
+<!-- PREVIEW -->
+<div class="preview" id="previewBox">
+<span class="close" onclick="closePreview()">✕</span>
+<span class="nav-btn prev" onclick="changeSlide(-1)">❮</span>
+<img id="previewImg">
+<span class="nav-btn next" onclick="changeSlide(1)">❯</span>
+<button class="order-btn" onclick="orderNow()">Order via WhatsApp</button>
+</div>
+
+<!-- FLOAT -->
+<a href="https://wa.me/919385414435" class="whatsapp">💬</a>
+<a href="https://www.instagram.com/asras.label" class="instagram">📸</a>
+
+    <!-- Copyright -->
+<footer style="text-align:center; padding:20px; background:rgb(193, 155, 194); margin-top:30px;">
+    <b><p style="margin-top:10px; font-size:14px; color: #440344;">© 2020 Asra’s Label</p></b>
+</footer>
+
+<style>
+@keyframes fadeInUp {
+    0% { opacity:0; transform: translateY(20px); }
+    100% { opacity:1; transform: translateY(0); }
+}
+
+footer a:hover {
+    transform: scale(1.05);
+}
+</style>
+
+<script>
+
+/* FILTER */
+function filterCategory(category){
+    const cards=document.querySelectorAll('.card');
+    cards.forEach(card=>{
+        card.style.display=(category==='all'||card.classList.contains(category))?'block':'none';
+    });
+}
+
+/* PREVIEW */
+const images=document.querySelectorAll("#gallery img");
+let currentIndex=0;
+
+images.forEach((img,index)=>{
+    img.addEventListener("click",()=>{
+        currentIndex=index;
+        openPreview();
+    });
+});
+
+function openPreview(){
+    document.getElementById("previewBox").style.display="flex";
+    document.getElementById("previewImg").src=images[currentIndex].src;
+}
+
+function closePreview(){
+    document.getElementById("previewBox").style.display="none";
+}
+
+function changeSlide(direction){
+    currentIndex+=direction;
+    if(currentIndex<0) currentIndex=images.length-1;
+    if(currentIndex>=images.length) currentIndex=0;
+    document.getElementById("previewImg").src=images[currentIndex].src;
+}
+
+/* WHATSAPP */
+function orderNow(){
+    window.open("https://wa.me/919385414435?text=Hi! I want to order this design");
+}
+
+</script>
+
+</body>
+</html>
